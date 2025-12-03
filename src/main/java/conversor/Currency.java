@@ -13,18 +13,6 @@ public class Currency {
         this.country = country;
     }
 
-    public String getCode() {
-        return code;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getCountry() {
-        return country;
-    }
-
     @Override
     public String toString() {
         return code + " - " + name + " (" + country + ")";

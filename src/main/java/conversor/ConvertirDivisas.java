@@ -19,9 +19,25 @@ public class ConvertirDivisas {
         try {
             HttpResponse<String> response = client
                     .send(request, HttpResponse.BodyHandlers.ofString());
-            return new Gson().fromJson(response.body(), ExchangeRateResponse.class);
+
+            ExchangeRateResponse apiResponse = new Gson().fromJson(response.body(), ExchangeRateResponse.class);
+
+            if (!apiResponse.isSuccess()) {
+                throw new RuntimeException(apiResponse.getErrorMessage());
+            }
+
+            return apiResponse;
         } catch (Exception e) {
-            throw new RuntimeException("Error al obtener la respuesta de la API.");
+            throw new RuntimeException("Error al obtener la respuesta de la API: " + e.getMessage());
+        }
+    }
+
+    public boolean verifyApiKey(String apiKey) {
+        try {
+            ExchangeRateResponse response = convert(apiKey, "USD", "EUR", 1);
+            return response.isSuccess();
+        } catch (Exception e) {
+            return false;
         }
     }
 }
